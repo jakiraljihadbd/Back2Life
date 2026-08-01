@@ -1,0 +1,56 @@
+name: Build & Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    name: Build Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: কোড চেকআউট করো
+        uses: actions/checkout@v4
+
+      - name: Java সেটআপ করো
+        uses: actions/setup-java@v4
+        with:
+          distribution: "zulu"
+          java-version: "17"
+
+      - name: Flutter সেটআপ করো
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Keystore ফাইল বানাও
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > $HOME/keystore.jks
+          echo "KEYSTORE_FILE=$HOME/keystore.jks" >> $GITHUB_ENV
+          echo "STORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+          echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> $GITHUB_ENV
+
+      - name: ভার্সন সেট করো (ট্যাগ থেকে)
+        run: |
+          TAG=${GITHUB_REF#refs/tags/v}
+          sed -i "s/^version: .*/version: ${TAG}+1/" pubspec.yaml
+
+      - name: Dependencies ইনস্টল করো
+        run: flutter pub get
+
+      - name: signed রিলিজ APK বিল্ড করো
+        run: flutter build apk --release
+
+      - name: Keystore ফাইল মুছে ফেলো (নিরাপত্তার জন্য)
+        if: always()
+        run: rm -f $HOME/keystore.jks
+
+      - name: রিলিজে APK আপলোড করো
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
