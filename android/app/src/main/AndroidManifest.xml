@@ -87,7 +87,7 @@
 
                 <data
                     android:host="open"
-                    android:scheme="com.mindful.android" />
+                    android:scheme="com.appspotbd.b2l" />
             </intent-filter>
 
             <!-- Default -->

@@ -143,7 +143,7 @@ class _ImportExportDbState extends ConsumerState<ImportExportDb> {
     try {
       setState(() => _isExporting = true);
 
-      /// Get the database path: /data/user/0/com.mindful.android/app_flutter/Mindful.sqlite
+      /// Get the database path: /data/user/0/com.appspotbd.b2l/app_flutter/Mindful.sqlite
       final dbFile = File(await getSqliteDbPath());
       if (!await dbFile.exists()) {
         throw Exception('Database file not found at ${dbFile.path}');

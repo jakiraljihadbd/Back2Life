@@ -31,7 +31,7 @@ class MethodChannelService {
 
   /// The method channel object used for communication.
   final MethodChannel _methodChannel = const MethodChannel(
-    'com.mindful.android.methodchannel.fg',
+    'com.appspotbd.b2l.methodchannel.fg',
   );
 
   /// Flag indicating if the app is restarted by itself (after importing database).

@@ -23,7 +23,7 @@ class BgExecutorService {
 
   /// The method channel object used for communication.
   final MethodChannel _methodChannel = const MethodChannel(
-    'com.mindful.android.methodchannel.bg',
+    'com.appspotbd.b2l.methodchannel.bg',
   );
 
   /// Initializes the method channel by setting a handler for incoming method calls from the native side.

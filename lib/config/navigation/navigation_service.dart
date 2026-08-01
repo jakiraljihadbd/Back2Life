@@ -27,7 +27,7 @@ class NavigationService {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
-  // NOTE: To test  => adb shell am start -W -a android.intent.action.VIEW -d "com.mindful.android://open/settings?tab=1" com.mindful.android.debug
+  // NOTE: To test  => adb shell am start -W -a android.intent.action.VIEW -d "com.appspotbd.b2l://open/settings?tab=1" com.appspotbd.b2l.debug
   /// App links package instance
   final _appLinks = AppLinks();
 
